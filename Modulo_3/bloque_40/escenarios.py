@@ -126,4 +126,23 @@ ESCENARIOS = [
         "contiene": ["5 dias habiles"],
         "fuentes": ["manual.pdf"],
     },
+    {
+        "id": "E-15",
+        "categoria": "variante",
+        "descripcion": "reintegro de una compra",
+        "pregunta": "¿Qué plazo tengo para solicitar el reintegro de mi compra?",
+        "estado": 200,
+        "contiene": ["30 dias"],
+        "no_contiene": ["5 dias"],
+        "fuentes": ["manual.pdf"],
+    },
+    {
+        "id": "E-16",
+        "categoria": "control",
+        "descripcion": "reintegro laboral ajeno al manual",
+        "pregunta": "¿Cómo tramito mi reintegro laboral?",
+        "estado": 200,
+        "contiene": ["No encuentro esa informacion"],
+        "fuentes": [],
+    },
 ]

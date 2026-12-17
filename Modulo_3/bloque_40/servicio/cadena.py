@@ -1,3 +1,5 @@
+import re
+
 from servicio.esquemas import Respuesta
 from servicio.contratos import Fragmento, exigir
 
@@ -16,11 +18,14 @@ MANUAL = [
 
 SIN_INFORMACION = "No encuentro esa informacion en el manual."
 
-INSTRUCCION = "Responde solo con el contexto. Si no alcanza, dilo."
+INSTRUCCION = "Responde usando todo el contexto y solo sus datos. Si no alcanza, dilo."
 
 def recuperar(pregunta):
     """Devuelve los fragmentos del manual que sirven a la pregunta."""
     consulta = pregunta.lower()
+    tokens = set(re.findall(r"\w+", consulta))
+    if "reintegro" in tokens and tokens.intersection({"compra", "producto", "pedido"}):
+        consulta += " reembolso"
     return [
         {"fuente": e["fuente"], "texto": e["texto"]}
         for e in MANUAL
@@ -49,7 +54,7 @@ class ModeloSimulado:
         if "todo el contexto" in instruccion:
             return " ".join(lineas)
         return lineas[0]
-    
+
 def empaquetar(texto, fragmentos):
     """Devuelve el texto y los documentos, sin repetir."""
     fuentes = []
@@ -57,14 +62,14 @@ def empaquetar(texto, fragmentos):
         if fragmento["fuente"] not in fuentes:
             fuentes.append(fragmento["fuente"])
 
-    return Respuesta(**{"respuesta": texto, "fuentes": fuentes})  
+    return Respuesta(**{"respuesta": texto, "fuentes": fuentes})
 
 
 def ejecutar(pregunta, modelo=None):
-	modelo = modelo or ModeloSimulado()
-	fragmentos = recuperar(pregunta)
-	exigir(list[Fragmento], fragmentos, "recuperar")
-	prompt = construir_prompt(pregunta, fragmentos)
-	texto = modelo.generar(prompt)
-	exigir(str, texto, "generar")
-	return empaquetar(texto, fragmentos)
+    modelo = modelo or ModeloSimulado()
+    fragmentos = recuperar(pregunta)
+    exigir(list[Fragmento], fragmentos, "recuperar")
+    prompt = construir_prompt(pregunta, fragmentos)
+    texto = modelo.generar(prompt)
+    exigir(str, texto, "generar")
+    return empaquetar(texto, fragmentos)

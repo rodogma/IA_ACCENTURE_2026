@@ -70,7 +70,7 @@ def casos_pasan():
 def baja_limpia():
     compose("down")
     _, restantes = compose("ps", "-q")
-    return restantes == "", "no queda ningun contenedor del proyecto"   
+    return restantes == "", "no queda ningun contenedor del proyecto"
 COMPROBACIONES = [
     ("STK-1", "compose.yaml valido", configuracion_valida),
     ("STK-2", "los servicios arrancan", arranca),
