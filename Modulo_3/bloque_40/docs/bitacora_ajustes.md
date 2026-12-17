@@ -1,6 +1,6 @@
 # Bitácora de ajustes
 
-El 17 de diciembre de 2026 se ejecutaron 16 escenarios por HTTP desde la interfaz (8080) hasta la API (8000) y la cadena simulada. Se usaron dos procesos Uvicorn locales en Windows, reiniciados tras cada cambio. Queda por contrastar el resultado con Docker Compose en Codespaces.
+El 17 de diciembre de 2026 se ejecutaron 16 escenarios por HTTP desde la interfaz (8080) hasta la API (8000) y la cadena simulada. Se usaron dos procesos Uvicorn locales en Windows, reiniciados tras cada cambio. La ejecución final en Docker Compose desde Codespaces confirmó 16 de 16 en dos corridas iguales y 5 de 5 comprobaciones.
 
 Se conservaron los 14 escenarios iniciales y se añadieron E-15 y E-16 antes de medir. Las dos corridas iniciales coincidieron en 14 de 16. El diagnóstico de E-07 recuperó dos fragmentos y generó únicamente el plazo de devolución. El de E-15 recuperó cero fragmentos. E-16 sirve de control para evitar confundir una consulta laboral con una devolución.
 

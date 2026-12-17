@@ -69,4 +69,28 @@ PASA  EJE-4 los escenarios se cumplen -> 16 de 16 escenarios cumplidos
 PASA  EJE-5 repetible y coherente con la bitácora -> dos corridas iguales; 16 de 16 como en la bitácora
 ```
 
-Falta repetir en Docker Compose y comparar con una ejecución independiente en otro clon.
+## Confirmación en Docker Compose desde GitHub Codespaces
+
+Pasaron las 38 pruebas en 0,18 segundos. Los contenedores `soporte-e2e-api-1` (8000) y `soporte-e2e-interfaz-1` (8080) alcanzaron el estado `healthy`. Las dos corridas por la interfaz coincidieron y el verificador reprodujo las cinco líneas anteriores, con 5 de 5 comprobaciones cumplidas.
+
+Al detener la interfaz con `docker compose stop interfaz`, EJE-3 detectó que no respondía y el verificador se detuvo con 2 de 5, sin ejecutar EJE-4 ni EJE-5. Tras ejecutar `docker compose up -d --wait`, ambos servicios volvieron a `healthy` y el resultado fue 5 de 5 con 16 de 16 escenarios.
+
+Al cambiar temporalmente la última cifra de la bitácora a 15 de 16, EJE-4 confirmó que seguían pasando los 16 escenarios. EJE-5 detectó la discrepancia y el resultado bajó a 4 de 5. Al restaurar la bitácora, las dos corridas volvieron a coincidir con el registro y pasaron las cinco comprobaciones.
+
+Al reconstruir la API con la instrucción anterior, EJE-4 detectó que solo fallaba E-07 (15 de 16). EJE-5 señaló que la bitácora indicaba 16 de 16. El verificador terminó con 3 de 5. Se inició la reconstrucción con la copia original.
+
+En el primer intento de recuperación, ambos contenedores estaban saludables pero E-07 seguía fallando. Tras restaurar la versión correcta, el verificador confirmó que E-07 volvió a pasar. Las dos corridas coincidieron con la bitácora.
+
+### Resultado final en Codespaces
+
+```text
+PASA  EJE-1 escenarios completos -> 16 escenarios en 7 categorias
+PASA  EJE-2 bitácora de ajustes -> 2 iteraciones, 2 con mejora conservada
+PASA  EJE-3 la solución responde -> la interfaz y la API responden en /salud
+PASA  EJE-4 los escenarios se cumplen -> 16 de 16 escenarios cumplidos
+PASA  EJE-5 repetible y coherente con la bitácora -> dos corridas iguales; 16 de 16 como en la bitácora
+
+5 de 5 comprobaciones cumplidas
+```
+
+Queda pendiente que otra persona compare estos resultados desde su propio clon.
