@@ -36,9 +36,20 @@ def lineas_de_codigo(texto, clave, contiene=None):
     return []
 
 
+def argumentos(orden, carpeta):
+    """Fija el intérprete del clon incluso si Windows ignora el PATH de env."""
+    args = shlex.split(orden)
+    if args[:3] == ["python", "-m", "venv"]:
+        return [sys.executable, *args[1:]]
+    if args[0] in ("python", "pip", "uvicorn"):
+        nombre = args[0] + (".exe" if WINDOWS else "")
+        args[0] = str(carpeta_scripts(carpeta / ".venv") / nombre)
+    return args
+
+
 def ejecutar(orden, carpeta, entorno):
     r = subprocess.run(
-        shlex.split(orden), cwd=carpeta, env=entorno,
+        argumentos(orden, carpeta), cwd=carpeta, env=entorno,
         capture_output=True, text=True, encoding="utf-8",
         errors="replace",
     )
@@ -162,7 +173,7 @@ def recorrido(resultados):
             return
         orden = arranque[0]
         servidor = subprocess.Popen(
-            shlex.split(orden), cwd=clon, env=entorno,
+            argumentos(orden, clon), cwd=clon, env=entorno,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         try:
