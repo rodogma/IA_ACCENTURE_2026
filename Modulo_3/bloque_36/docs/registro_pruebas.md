@@ -1,7 +1,7 @@
 # Registro de pruebas de la API
 
 - Fecha: 2026-12-15
-- Servicio probado: Asistente de soporte en http://127.0.0.1:18336 (cliente: httpx2)
+- Servicio probado: Asistente de soporte en http://127.0.0.1:8000 (cliente: httpx2)
 - Resultado: 18 de 18 casos cumplidos
 
 | Caso | Descripción | Petición | Esperado | Obtenido | Resultado |
