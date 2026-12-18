@@ -1,0 +1,14 @@
+name: folio-gate3
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+  sin_modelo:
+    build: .
+    environment:
+      FOLIO_MODELO: desactivado
+    ports:
+      - "127.0.0.1:8001:8000"
+    healthcheck:
+      disable: true

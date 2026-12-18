@@ -1,0 +1,8 @@
+datos/
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.mp4
+*.webm
+*.sqlite3*

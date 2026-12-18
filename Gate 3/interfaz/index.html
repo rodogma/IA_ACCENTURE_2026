@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · Consulta documental</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#123838;font:17px/1.55 system-ui}
+header{background:#103536;color:white;padding:20px 7%;display:flex;align-items:center;justify-content:space-between}b{font-size:26px}small{letter-spacing:1px;font-size:12px}
+main{max-width:890px;padding:5vh 22px;margin:auto}h1{font:clamp(36px,6vw,64px)/1.1 Georgia;letter-spacing:-1px;margin:14px 0}
+p{color:#436161}form,article{background:white;border:1px solid #cddad6;border-radius:16px;padding:22px;margin:26px 0 14px}
+textarea{width:100%;border:0;resize:vertical;font:inherit;color:inherit;min-height:80px}
+button{border:1px solid #b5cbc4;border-radius:24px;padding:10px 18px;background:transparent;color:inherit;cursor:pointer;margin:4px;font-size:15px}
+button:hover{background:#daebe1}form button{background:#086253;color:white}form button:hover{background:#104b47}
+article{border-left:5px solid #16806a}#texto{font:25px/1.45 Georgia;color:#123838}#fuente{color:#086253}footer{margin-top:36px;font-size:14px;color:#526763}
+</style>
+<header><b>▤ &nbsp;Folio</b><small>GATE 3 · DEMOSTRACIÓN</small></header>
+<main><small>01 &nbsp; / &nbsp; BASES DE LICITACIÓN</small><h1>Consulta documental</h1>
+<p>Busca en el documento de ejemplo y comprueba el pasaje en su página de origen.</p>
+<form><textarea required maxlength="400" aria-label="Pregunta" placeholder="¿Qué vigencia tiene la garantía?"></textarea>
+<button>Buscar evidencia →</button></form>
+<nav><button>Vigencia de la garantía</button><button>Plazo de consultas</button><button>Asunto de la correspondencia</button><button>Vacaciones</button></nav>
+<article aria-live="polite"><small>RESULTADO</small><p id="texto">Elige una consulta o escribe tu pregunta.</p><div id="fuente"></div></article>
+<footer>Corpus simulado · 3 páginas · No ingreses datos personales ni información reservada.</footer></main>
+<script>
+const form=document.querySelector("form"), q=document.querySelector("textarea"), salida=document.querySelector("#texto"), cita=document.querySelector("#fuente");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{q.value=b.textContent;form.requestSubmit()});
+let turno=0;
+form.onsubmit=async e=>{e.preventDefault();const id=++turno;salida.textContent="Buscando…";cita.replaceChildren();
+try{const r=await fetch("/consultas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:q.value})});const d=await r.json();if(id!==turno)return;
+salida.textContent=d.respuesta||d.detalle||d.detail;
+for(const f of d.fuentes||[]){const a=document.createElement("a");a.href="/documento#page="+f.pagina;a.target="_blank";a.rel="noopener";a.textContent=f.archivo+" · página "+f.pagina+" ↗";cita.append(a)}
+}catch{if(id===turno)salida.textContent="No se pudo conectar con la API."}};
+</script></html>

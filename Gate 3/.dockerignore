@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!servicio/
+!servicio/*.py
+!interfaz/
+!interfaz/index.html
+**/__pycache__
+**/.env
