@@ -96,6 +96,14 @@ def generar() -> tuple[str, bool]:
         f"| {x.get('Service', x.get('Name', 'servicio'))} | {x.get('State', x.get('Status', 'sin estado'))} | {x.get('Health', 'no informado')} |"
         for x in servicios
     ) or f"| Docker Compose | FALLA | {error_docker or 'sin contenedores'} |"
+    components = """| Componente | Clasificación | Evidencia |
+|---|---|---|
+| API FastAPI y validación | Real | Servicio `servicio.main` empaquetado en Docker |
+| Interfaz HTTP | Real | Servicio `interfaz.main` empaquetado en Docker |
+| Recuperación de evidencia | Simulada | Fragmentos locales definidos en `servicio/cadena.py` |
+| Modelo generativo | Simulado | `ModeloSimulado`; no realiza llamadas a Gemini ni requiere clave |
+| Manual y pedidos | Simulados | Datos de ejemplo del proyecto |
+| Respaldo alternativo | No usado | No se activó ruta de respaldo en esta implementación |"""
     all_ok = cumplidos == len(escenarios) and healthy and tests_ok > 0 and tests_fallidos == 0 and not secretos and not env_tracked
     report = f"""<!-- INICIO AUTO: registrar_ejecucion.py -->
 ## Evidencia automática
@@ -114,6 +122,10 @@ def generar() -> tuple[str, bool]:
 | Servicio | Estado | Salud |
 |---|---|---|
 {service_lines}
+
+### Componentes y tipo de evidencia
+
+{components}
 
 ### Escenarios ejecutados
 
