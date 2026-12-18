@@ -1,0 +1,24 @@
+name: soporte-b45
+
+services:
+  api:
+    build: .
+    image: soporte-b45/api:0.4
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      MODELO: ${MODELO:-simulado}
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
+      ENTORNO: ${ENTORNO:-desarrollo}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  interfaz:
+    build: ./interfaz
+    image: soporte-b45/interfaz:0.2
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
