@@ -40,7 +40,9 @@ def main() -> int:
     count_ok = bool(count and int(count.group(1)) <= int(count.group(2)) and int(count.group(2)) == len(rows))
     tests = re.search(r"Pruebas parciales: \*\*(\d+) aprobadas\*\*, \*\*(\d+) fallidas\*\*", auto)
     d = check(4, "resultados coherentes", count_ok and bool(tests) and int(tests.group(1)) > 0, f"{len(rows)} filas de escenarios y resumen de pruebas" if count_ok and tests else "filas o cantidades no coinciden")
-    has_fallback = bool(re.search(r"respaldo|fallback", auto, re.I))
+    # La mención explícita de que un respaldo no se usó no exige su archivo.
+    # Solo lo exige cuando el registro declara que se activó/usó.
+    has_fallback = bool(re.search(r"\b(?:respaldo|fallback)\s+(?:activado|usado|utilizado)\b", auto, re.I))
     backup_ok = not has_fallback or (ROOT / "docs" / "respaldos.md").exists()
     e = check(5, "respaldo declarado", backup_ok, "no se declara fallback" if backup_ok and not has_fallback else "existe docs/respaldos.md" if backup_ok else "se menciona fallback y falta docs/respaldos.md")
     secrets = re.search(r"Archivos con patrón de secreto: \*\*0\*\*", auto)

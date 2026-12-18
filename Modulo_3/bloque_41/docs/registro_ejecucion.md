@@ -60,12 +60,12 @@
 
 ## Qué se observó
 
-[Describe con tus palabras qué ocurrió durante la ejecución y cualquier diferencia visible.]
+Compose levantó los dos servicios y ambos quedaron saludables. Las dos corridas dieron el mismo resultado: 16 de 16 escenarios aprobados; las entradas inválidas devolvieron HTTP 422. También pasaron las 38 pruebas parciales.
 
 ## Qué no se probó
 
-[Indica límites reales de esta corrida: integraciones externas, datos o condiciones que no se ejercitaron.]
+No se conectó Gemini ni se usó un manual o información de pedidos reales. El modelo, los fragmentos de evidencia y los datos de ejemplo son simulados, por lo que esta ejecución no valida respuestas de un proveedor externo.
 
 ## Siguiente paso
 
-[Anota una acción concreta basada en los resultados obtenidos.]
+Conservar este registro como línea base. Si se cambia el servicio o se agregan fuentes de datos, reconstruir Compose, repetir las dos corridas y las pruebas, y volver a validar el registro antes de publicar.
