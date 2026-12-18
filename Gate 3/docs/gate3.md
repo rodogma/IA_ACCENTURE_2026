@@ -1,11 +1,11 @@
 # Informe del Gate 3
 
 Fecha: 2026-12-18
-Modo: sin Docker
-Huella de la evidencia: a7851794b82e
+Modo: con Docker
+Huella de la evidencia: 3a1d6e7db324
 Puntaje: 100.0 de 100 (umbral 60)
 Nota: 7.0 (escala 1 a 7; 60 puntos dan 4.0)
-Resultado: PROVISIONAL
+Resultado: APRUEBA
 
 El puntaje incluye únicamente las fuentes ejecutadas. La transferencia humana y la defensa siguen sujetas a evaluación.
 
@@ -14,11 +14,11 @@ El puntaje incluye únicamente las fuentes ejecutadas. La transferencia humana y
 | ID | Criterio | Peso | Puntos | Evidencia |
 |----|----------|------|--------|-----------|
 | C1 | Problema, requerimientos y arquitectura | 10 | 10.0 | ficha 1/1, decisiones 1/1 |
-| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 8/8 |
+| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 8/8, stack 1/1, ejecucion 8/8 |
 | C3 | Integracion IA, orquestacion y RAG | 15 | 15.0 | mitigaciones 5/5, ia 4/4 |
 | C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 7/7, api_md 1/1, dockerfile 1/1, compose 1/1 |
 | C5 | QA, pruebas y evaluacion de calidad | 10 | 10.0 | pytest 42/42, matriz 6/6, parciales 4/4 |
-| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 2/2, secretos 1/1 |
+| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 2/2, secretos 1/1, registro 1/1 |
 | C7 | Documentacion tecnica | 5 | 5.0 | readme 1/1, transferencia 1/1 |
 | C8 | Demo y defensa tecnica | 10 | 10.0 | guion 10/10, demo 8/8, respaldo 1/1 |
 
@@ -26,7 +26,7 @@ El puntaje incluye únicamente las fuentes ejecutadas. La transferencia humana y
 
 | ID | Criterio | Estado |
 |----|----------|--------|
-| NC-1 | La solucion se ejecuta de punta a punta en el entorno contenerizado | pendiente de Docker |
+| NC-1 | La solucion se ejecuta de punta a punta en el entorno contenerizado | cumple |
 | NC-2 | El servicio expone endpoints funcionales y validados | cumple |
 | NC-3 | La demo se ejecuta en vivo sobre la solucion construida, no sobre material grabado | lo confirma el evaluador |
 | NC-4 | Sin credenciales ni datos reales en el repositorio ni en el corpus | cumple |
