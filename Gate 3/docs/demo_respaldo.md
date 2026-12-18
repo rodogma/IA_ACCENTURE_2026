@@ -4,7 +4,7 @@
 
 Compruebo el índice y el modo de respuesta.
 
-HTTP 200 · 0.004 s
+HTTP 200 · 0.005 s
 
 ```json
 {"estado": "ok", "modo": "extractivo", "indice": "vigente"}
@@ -24,7 +24,7 @@ HTTP 200 · 0.005 s
 
 Cambio de tema y compruebo la hora límite.
 
-HTTP 200 · 0.004 s
+HTTP 200 · 0.005 s
 
 ```json
 {"respuesta": "Las consultas se reciben por la oficina virtual hasta el 15 de mayo a las 14:00.", "fuentes": [{"archivo": "bases_demo.pdf", "pagina": 2}]}
@@ -44,7 +44,7 @@ HTTP 200 · 0.004 s
 
 Pregunto por algo ajeno a las bases. El sistema se abstiene.
 
-HTTP 200 · 0.005 s
+HTTP 200 · 0.004 s
 
 ```json
 {"respuesta": "Sin evidencia suficiente.", "fuentes": []}
@@ -64,10 +64,10 @@ HTTP 400 · 0.002 s
 
 Cambio al segundo servidor para mostrar la falla explícita del modelo.
 
-HTTP 503 · 0.006 s
+HTTP 503 · 0.005 s
 
 ```json
 {"detail": "Modelo no disponible."}
 ```
 
-Huella 21495db93b79d220e52d45fa7f22e9561353c2240ff18b51218f5333f4cc6e80
+Huella 2ffb6665c449b91400f39b6256b049283651fd13eb1abb522a56980f0ea52889

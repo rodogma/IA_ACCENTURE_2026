@@ -1,29 +1,158 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · Consulta documental</title>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asistente documental · Consulta documental</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#123838;font:17px/1.55 system-ui}
-header{background:#103536;color:white;padding:20px 7%;display:flex;align-items:center;justify-content:space-between}b{font-size:26px}small{letter-spacing:1px;font-size:12px}
-main{max-width:890px;padding:5vh 22px;margin:auto}h1{font:clamp(36px,6vw,64px)/1.1 Georgia;letter-spacing:-1px;margin:14px 0}
-p{color:#436161}form,article{background:white;border:1px solid #cddad6;border-radius:16px;padding:22px;margin:26px 0 14px}
-textarea{width:100%;border:0;resize:vertical;font:inherit;color:inherit;min-height:80px}
-button{border:1px solid #b5cbc4;border-radius:24px;padding:10px 18px;background:transparent;color:inherit;cursor:pointer;margin:4px;font-size:15px}
-button:hover{background:#daebe1}form button{background:#086253;color:white}form button:hover{background:#104b47}
-article{border-left:5px solid #16806a}#texto{font:25px/1.45 Georgia;color:#123838}#fuente{color:#086253}footer{margin-top:36px;font-size:14px;color:#526763}
-</style>
-<header><b>▤ &nbsp;Folio</b><small>GATE 3 · DEMOSTRACIÓN</small></header>
-<main><small>01 &nbsp; / &nbsp; BASES DE LICITACIÓN</small><h1>Consulta documental</h1>
-<p>Busca en el documento de ejemplo y comprueba el pasaje en su página de origen.</p>
-<form><textarea required maxlength="400" aria-label="Pregunta" placeholder="¿Qué vigencia tiene la garantía?"></textarea>
-<button>Buscar evidencia →</button></form>
-<nav><button>Vigencia de la garantía</button><button>Plazo de consultas</button><button>Asunto de la correspondencia</button><button>Vacaciones</button></nav>
-<article aria-live="polite"><small>RESULTADO</small><p id="texto">Elige una consulta o escribe tu pregunta.</p><div id="fuente"></div></article>
-<footer>Corpus simulado · 3 páginas · No ingreses datos personales ni información reservada.</footer></main>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#1c3040;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:24px;background:white;padding:14px 3%;border-bottom:1px solid #dbe3e9}
+strong{color:#146572;font-size:21px}header span{color:#146572;font-weight:700;border-bottom:3px solid;padding:6px}
+header small{margin-left:auto}main{max-width:1540px;margin:22px auto;padding:0 2.2%}
+h1{font-size:clamp(29px,3vw,42px);letter-spacing:-1.4px;font-weight:900;margin:0 0 0 6px}
+p,small{color:#607583}p{margin:2px 0 20px 6px;font-size:20px}h2,h3{margin:0 0 12px;letter-spacing:-.45px}
+section,aside,dialog{background:white;border:1px solid #d9e2ea;border-radius:16px;padding:clamp(16px,2vw,28px);box-shadow:0 3px 7px #183a4b08}
+form{display:grid;grid-template-columns:3.2fr 1fr 1fr auto;gap:18px;align-items:end}
+label{font-weight:700;font-size:17px}label:first-child{font-size:21px}
+button,textarea,select,a{font:inherit;color:inherit;border:1px solid #b9c7d5;background:white;border-radius:10px;padding:12px 14px;cursor:pointer}
+textarea,select{display:block;width:100%;margin-top:6px;font-size:16px;font-weight:400;min-height:51px}
+textarea{resize:vertical;cursor:text;height:72px}textarea:focus{outline:2px solid #4fa7b6;outline-offset:3px}
+button,a{font-weight:650;text-decoration:none;color:#14616d}button:hover,a:hover{border-color:#156876;background:#edf7f8}
+.primary,.on,.primary:hover{background:#16616e;border-color:#16616e;color:white}.primary{font-size:18px;padding:13px 22px}
+button:disabled{opacity:.6}svg{width:1.2em;height:1.2em;vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.6}
+#ideas,.folder{background:#f5f7f9;border:1px solid #d9e2ea;border-radius:12px;padding:20px;margin-top:19px}
+#ideas h3{margin:0;font-size:19px}.chip{display:inline-block;font-size:12px;color:#14616d;background:#e4f0f2;padding:4px 9px;border-radius:7px}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}nav button,#more{font-size:13px;padding:8px 13px;border-radius:24px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#cards button{padding:14px;text-align:left;border-color:#d9e2ea;font-size:14px;color:#213949;min-height:82px}
+#cards b{display:block;color:#14616d;font-size:11px;text-transform:uppercase;margin-bottom:10px}
+#cards b:after{content:"↖";float:right;color:#738993;font-size:17px}#more{display:block;margin:16px auto 0}
+#result{display:grid;grid-template-columns:2.2fr 1fr;gap:18px;margin-top:20px}
+#result nav button{border-radius:9px;font-size:15px;padding:9px 19px}
+.row,.folder{display:flex;align-items:center;gap:12px;padding:14px;flex-wrap:wrap}
+.row{border:1px solid #dbe4ea;border-radius:10px;margin-top:12px}
+.row div,.folder div{flex:1;min-width:135px}.row button,.row a,.folder button{font-size:14px;padding:8px 12px}
+.row svg{font-size:26px;color:#176575}aside{text-align:center}aside h2{text-align:left;border-bottom:1px solid #e2e9ec;padding-bottom:16px}
+#abstract{margin:25px auto;white-space:pre-line}#status:not(:empty){background:#eef7f6;padding:14px;border-radius:10px;margin-top:16px;white-space:pre-line}
+dialog{width:min(850px,94%);color:inherit}dialog::backdrop{background:#12354566}dialog button{float:right}iframe{height:64vh;width:100%;border:0}
+[hidden]{display:none!important}footer{color:#627282;margin:18px 0}
+@media(max-width:950px){form{grid-template-columns:1fr 1fr}label:first-child,.primary{grid-column:1/-1}#cards{grid-template-columns:1fr 1fr}#result{grid-template-columns:1fr}}
+@media(max-width:570px){#cards{grid-template-columns:1fr}header{gap:10px}header span{display:none}#ideas{padding:10px}}
+
+header{height:76px;gap:25px;padding:0 3%;font-size:19px;box-shadow:0 2px 5px #1733430b}
+header strong{font-size:39px;font-weight:900;letter-spacing:-3px}
+header b{font-size:23px;border-left:1px solid #bec7cc;padding-left:23px;line-height:1.3}
+header button{color:#1c3040;border:0;font-weight:400}
+header span{height:100%;display:flex;align-items:center;padding:0 12px;border-width:5px}
+header small{font-size:22px;color:#16616e;background:#e6eff2;border-radius:50%;padding:7px 16px}
+main{max-width:1590px;margin-top:36px}main>p{font-size:22px}
+form{grid-template-columns:3.2fr 1fr .95fr auto;gap:22px}
+label:first-child{font-size:24px}label{font-size:18px}textarea{height:76px}
+select{height:54px}select,textarea{font-size:18px}.primary{font-size:20px;padding:14px 22px}
+section>small{display:block;margin-top:7px;font-size:16px}
+#ideas{padding:22px;background:#f5f7f9}#ideas>small{font-size:13px}
+.bulb{float:left;background:#e5eff2;border-radius:11px;color:#14616d;padding:9px;margin-right:14px}
+.bulb svg{margin:0}#num{background:white;border-radius:18px;border:1px solid #c8d9de;vertical-align:middle}
+#categories button:not(.on){color:#607583;font-weight:400}
+#categories svg,#cards svg{width:16px;height:16px}
+#cards button{font-weight:600;font-size:14px}#cards b{font-weight:650}
+#result{gap:22px;margin:28px 0 0}
+#result>div,aside{padding:22px;background:white;border-radius:16px;border:1px solid #d9e2ea;box-shadow:0 3px 7px #183a4b08}
+#tabs{border-bottom:1px solid #dbe4ea;padding-bottom:19px}
+#status:not(:empty){border:1px solid #cadfe3;border-left:3px solid #176575;background:#f3f7f8;font-weight:600}
+#help{position:fixed;right:20px;bottom:14px;color:#89162c;border:1px solid #d9b4bc;border-radius:36px;box-shadow:0 6px 25px #53111c22}
+#help:before{content:"◉";margin-right:8px}#abstract{font-size:18px}
+@media(max-width:950px){header{font-size:15px;gap:8px;height:58px}header strong{font-size:26px}header b{font-size:16px;padding-left:10px}header small{font-size:16px}form{grid-template-columns:1fr 1fr}main{margin-top:16px}}
+@media(max-width:570px){header span{display:none}header b{font-size:14px}header button{font-size:13px}main>p{font-size:16px}section>small{font-size:13px}}
+</style></head>
+<body><header><strong>CyD</strong><b>Sistema Norte Sur</b><button id="general">General</button><span>Asistente documental</span><small title="Entorno de demostración">R</small></header>
+<main><h1>Asistente documental</h1><p>Busca por número, tema o con tus propias palabras</p>
+<section><form>
+<label>¿Qué necesitas encontrar?<textarea id="q" required maxlength="400" autofocus placeholder="Escribe una pregunta o un número de expediente"></textarea></label>
+<label>Tipo<select id="tipo"><option value="Todos">Todos los tipos</option><option>PDF</option><option>Correo</option></select></label>
+<label>Año<select id="year"><option value="">Todos los años</option><option>2026</option><option>2025</option></select></label>
+<button class="primary"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="M16 16L23 23"/></svg>Buscar documentos</button></form>
+<small>Escribe como se lo preguntarías a un colega. También puedes buscar 0001042 o 1042 · Datos simulados.</small>
+<div id="status" role="status"></div>
+<div id="result" hidden><div><h2 id="count"></h2><nav id="tabs"></nav>
+<div class="folder"><div><b>Expediente completo</b><br><small>Providencia 0001042 · 2026 · Archivo local</small></div><button id="folder">Ver expediente</button></div>
+<div class="row" id="pdf"><svg viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM14 2v6h6M8 13h8M8 17h6"/></svg><div><b>Providencia 0001042</b><br><small>bases_demo.pdf</small></div><span class="chip">PDF</span><button id="preview">Vista previa</button><a id="link" target="_blank" rel="noopener">Abrir PDF ↗</a></div>
+<div class="row" id="email"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 5l11 8L23 5"/></svg><div><b>Correo relacionado</b><br><small>Comunicación simulada</small></div><span class="chip">Correo</span><button id="openmail">Abrir correo</button></div>
+</div><aside><h2>✦ Resumen documental</h2><div id="abstract"></div><button class="primary" id="summary">Generar resumen</button><br><br><small>Resumen extractivo con referencia local</small></aside></div>
+<div id="ideas"><h3><span class="bulb"><svg viewBox="0 0 24 24"><path d="M9 18c0-4-5-4-5-10a8 8 0 0 1 16 0c0 6-5 6-5 10zM9 21h6M10 23h4"/></svg></span>Ideas para preguntar &nbsp; <span class="chip" id="num"></span></h3><small>Elige una idea, ajústala y busca los documentos.</small><nav id="categories"></nav><div id="cards"></div><button id="more">Ver más preguntas ⌄</button></div>
+</section><footer>Consulta documental · Expediente ficticio sin conexión a Drive. No ingreses datos privados.</footer></main>
+<button id="help">Soporte</button><dialog><button id="close">Cerrar ×</button><h2 id="title"></h2><div id="detail"></div></dialog>
 <script>
-const form=document.querySelector("form"), q=document.querySelector("textarea"), salida=document.querySelector("#texto"), cita=document.querySelector("#fuente");
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{q.value=b.textContent;form.requestSubmit()});
-let turno=0;
-form.onsubmit=async e=>{e.preventDefault();const id=++turno;salida.textContent="Buscando…";cita.replaceChildren();
-try{const r=await fetch("/consultas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:q.value})});const d=await r.json();if(id!==turno)return;
-salida.textContent=d.respuesta||d.detalle||d.detail;
-for(const f of d.fuentes||[]){const a=document.createElement("a");a.href="/documento#page="+f.pagina;a.target="_blank";a.rel="noopener";a.textContent=f.archivo+" · página "+f.pagina+" ↗";cita.append(a)}
-}catch{if(id===turno)salida.textContent="No se pudo conectar con la API."}};
-</script></html>
+const $=id=>document.getElementById(id), form=document.querySelector("form"), modal=document.querySelector("dialog");
+const ideas=[
+["Respuestas","¿Qué respuestas aparecen en los documentos?"],["Plazos","Busca solicitudes de aumento de plazo y sus respuestas"],
+["Observaciones","¿Qué observaciones se hicieron en los documentos?"],["Seguimiento","¿Qué compromisos aparecen en los documentos?"],
+["Historial","Ordena los antecedentes disponibles por fecha"],["Documentos","Busca correos relacionados con Providencias y Ordinarios"],
+["Respuestas","¿Qué vigencia tiene la garantía?"],["Plazos","¿Hasta cuándo se reciben consultas?"],
+["Observaciones","¿Qué debe indicar la correspondencia?"],["Seguimiento","Consulta el expediente 0001042"],
+["Historial","¿Cuál es la fecha de cierre de consultas?"],["Documentos","Busca los documentos del folio 1042"],
+["Respuestas","¿Qué debe incluir el asunto? "],["Plazos","¿Cuál es la fecha límite para consultas?"],
+["Observaciones","¿Qué indica la oficina virtual?"],["Seguimiento","¿Quién recibe la correspondencia?"],
+["Historial","¿Cuándo comienza la vigencia de la garantía?"],["Documentos","Abre el expediente 1042"],
+["Resumen","Resume los plazos de consultas"],["Resumen","Resume las bases del expediente 1042"],
+["Historial","¿Qué ocurre después de la apertura?"],["Seguimiento","¿Cuál es la unidad destinataria?"],
+["Resumen","Resume la garantía de seriedad"],["Plazos","¿Cuántos días dura la garantía?"],
+["Respuestas","¿Dónde se reciben las consultas?"],["Documentos","¿Qué debe incluir el asunto de la correspondencia?"],
+["Observaciones","¿Qué dicen las bases sobre vacaciones?"],["Resumen","Resume las condiciones de correspondencia"]];
+let category="Todas",expanded=false,turn=0,current;
+function button(parent,name,fn,active){
+ const b=document.createElement("button");b.textContent=name;b.onclick=fn;if(active)b.className="on";$(parent).append(b);return b
+}
+const symbols=["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","M10 4L2 12l8 8v-5q7 0 12 5-2-11-12-11z","M3 5h18v16H3zM3 10h18M8 2v6M16 2v6M7 14h3M14 14h3","M3 3h18v14H10l-6 5V3M7 8h10M7 12h6","M20 12v9H3V4h11M7 10l4 4L22 3","M12 2a10 10 0 1 0 .1 0M12 6v6l5 3","M5 2h10l5 5v15H5zM14 2v6h6","M9 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 1v7M15 4h8"];
+function icon(el,c){
+ const i=["Todas","Respuestas","Plazos","Observaciones","Seguimiento","Historial","Documentos","Resumen"].indexOf(c);
+ el.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24"><path d="'+symbols[i]+'"/></svg>')
+}
+function render(){
+ $("num").textContent=ideas.length+" ideas";$("categories").replaceChildren();$("cards").replaceChildren();
+ for(const c of new Set(["Todas",...ideas.map(x=>x[0])]))icon(button("categories",c,()=>{category=c;expanded=false;render()},c===category),c);
+ const set=ideas.filter(x=>category==="Todas"||x[0]===category);
+ for(const [c,t] of set.slice(0,expanded?set.length:6)){
+  const b=button("cards",t,()=>{$("q").value=t;$("q").focus()});
+  const tag=document.createElement("b");tag.textContent=c;icon(tag,c);b.prepend(tag);
+ }
+ $("more").hidden=set.length<=6;$("more").textContent=expanded?"Mostrar menos ⌃":"Ver más preguntas ⌄";
+}
+$("more").onclick=()=>{expanded=!expanded;render()};render();
+function filter(value){
+ $("tabs").replaceChildren();
+ for(const type of ["Todos","PDF","Correo"])button("tabs",type+(type==="Todos"?" (2)":" (1)"),()=>{$("tipo").value=type;filter(type)},type===value);
+ $("pdf").hidden=value==="Correo";$("email").hidden=value==="PDF";
+ $("count").textContent=value==="Todos"?"2 documentos principales":"1 documento visible";
+ $("abstract").textContent="Explica los documentos encontrados";
+}
+const mail="De: Oficina de partes (simulación)\nAsunto: Folio 0001042 · Bases de licitación\n\nSe remiten las bases para su revisión. Incluya el folio y la unidad destinataria en su respuesta.";
+function show(title,text){$("title").textContent=title;$("detail").style.whiteSpace="pre-line";$("detail").textContent=text;modal.showModal()}
+$("close").onclick=()=>modal.close();
+$("folder").onclick=()=>show("Expediente 0001042","Año 2026 · Datos simulados\n\n1. Providencia · bases_demo.pdf · 3 páginas\n2. Correo de la oficina de partes");
+$("openmail").onclick=()=>show("Correo relacionado",mail);
+$("preview").onclick=()=>{show("Providencia 0001042","");const frame=document.createElement("iframe");frame.title="PDF";frame.src=$("link").href;$("detail").append(frame)};
+$("summary").onclick=()=>{
+ $("abstract").textContent=[$("pdf").hidden?"":current.respuesta+" [PDF, pág. "+current.fuentes[0].pagina+"]",$("email").hidden?"":"Se remiten las bases para revisión. [Correo simulado]"].filter(Boolean).join("\n\n")
+};
+$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}};
+$("help").onclick=()=>show("Soporte","Para la demo busca el folio 1042, garantía, consultas o correspondencia. Los ejemplos generales pueden quedar sin coincidencias. El expediente y el correo son simulados.");
+$("general").onclick=()=>{form.reset();turn++;$("result").hidden=true;$("status").textContent="";category="Todas";expanded=false;render();$("q").focus()};
+$("result").before(document.createComment("resultados"));
+form.closest("section").after($("result"),$("ideas"));
+fetch("/salud").then(r=>r.json()).then(d=>{if(d.modo==="ollama")document.querySelector("aside h2").textContent="✦ Resumen con IA"}).catch(()=>{});
+form.onsubmit=async e=>{
+ e.preventDefault();const id=++turn, raw=$("q").value.trim(), numbers=raw.match(/\b\d{4,}\b/g)||[];
+ $("result").hidden=true;$("status").textContent="Buscando documentos…";
+ if($("year").value==="2025"||numbers.some(n=>Number(n)!==1042)){
+  $("status").textContent="Sin evidencia suficiente para ese folio o año.";return
+ }
+ try{
+  const pregunta=numbers.length||raw.startsWith("Busca correos relacionados")?raw.slice(0,380)+" correspondencia":raw;
+  const r=await fetch("/consultas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta})});
+  const d=await r.json();if(id!==turn)return;
+  if(!r.ok||!d.fuentes.length){$("status").textContent=d.respuesta||d.detalle||d.detail;return}
+  current=d;const f=d.fuentes[0];$("link").href="/documento#page="+f.pagina;
+  $("status").textContent=(numbers.length?"Expediente encontrado · ":"")+d.respuesta+" — "+f.archivo+", página "+f.pagina;
+  $("result").hidden=false;filter($("tipo").value);
+ }catch{if(id===turn)$("status").textContent="No se pudo consultar el servicio. Inténtalo otra vez."}
+};
+for(const name of ["tipo","year"])$(name).onchange=()=>{if($("q").value.trim())form.requestSubmit()};
+</script></body></html>

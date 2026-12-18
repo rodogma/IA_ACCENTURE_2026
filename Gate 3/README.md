@@ -24,7 +24,7 @@ En PowerShell reemplaza la línea de activación por `.\.venv\Scripts\Activate.p
 python -m uvicorn servicio.main:app --host 127.0.0.1 --port 8000
 ```
 
-Abre http://127.0.0.1:8000, pulsa «Vigencia de la garantía» y abre la página 1. Debes ver 90 días. La especificación interactiva está en /docs. Para el último paso abre otra terminal en esta carpeta con el entorno activo y ejecuta `FOLIO_MODELO=desactivado python -m uvicorn servicio.main:app --port 8001` en Bash. En PowerShell establece primero `$env:FOLIO_MODELO="desactivado"` y ejecuta `python -m uvicorn servicio.main:app --port 8001`. Usa http://127.0.0.1:8001 para consultar «garantía». Cierra ambas terminales con Ctrl+C antes del ensayo automatizado.
+Abre http://127.0.0.1:8000, escribe «Vigencia de la garantía», pulsa «Buscar documentos» y abre la página 1. Debes ver 90 días. Para demostrar la correspondencia, busca 1042. Puedes filtrar por tipo y año, ver el PDF, abrir el correo simulado y generar un resumen extractivo. Las tarjetas son sugerencias y algunas quedan fuera del corpus. La aplicación usa datos locales sin acceso a Drive. La especificación interactiva está en /docs. Para el último paso abre otra terminal en esta carpeta con el entorno activo y ejecuta `FOLIO_MODELO=desactivado python -m uvicorn servicio.main:app --port 8001` en Bash. En PowerShell establece primero `$env:FOLIO_MODELO="desactivado"` y ejecuta `python -m uvicorn servicio.main:app --port 8001`. Usa http://127.0.0.1:8001 para consultar «garantía». Cierra ambas terminales con Ctrl+C antes del ensayo automatizado.
 
 ## Arquitectura y configuración
 

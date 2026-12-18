@@ -8,7 +8,7 @@ from pathlib import Path
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     repo = sp.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
     clon = Path(tmp) / "clon"
-    sp.run(["git", "clone", "--quiet", "--local", repo, str(clon)], check=True)
+    sp.run(["git", "clone", "--quiet", "--no-local", "--depth", "1", repo, str(clon)], check=True)
     raiz = clon / "Gate 3"
     env = dict(os.environ, PYTHONUTF8="1", FOLIO_MODELO="extractivo")
     env.pop("PYTHONPATH", None)
