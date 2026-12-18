@@ -12,13 +12,13 @@ def test_fragmentos():
     assert len(trozos) > 1 and all(len(t) <= 2200 for t in trozos)
 
 
-def test_incremental(tmp_path):
-    preparar(tmp_path)
-    assert preparar(tmp_path)["skipped"]
-    assert search_documents("folio", index_path=tmp_path/"nada")["status"] == "not_indexed"
+def test_incremental(carpeta):
+    preparar(carpeta)
+    assert preparar(carpeta)["skipped"]
+    assert search_documents("folio", index_path=carpeta/"nada")["status"] == "not_indexed"
 
 
-def test_pdf_invalido(tmp_path):
-    pdf = tmp_path/"malo.pdf"
+def test_pdf_invalido(carpeta):
+    pdf = carpeta/"malo.pdf"
     pdf.write_bytes(b"invalido")
-    assert index_documents([pdf], index_path=tmp_path/"demo.db", ocr_enabled=False)["errors"]
+    assert index_documents([pdf], index_path=carpeta/"demo.db", ocr_enabled=False)["errors"]

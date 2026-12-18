@@ -1,8 +1,8 @@
 from pathlib import Path
 
 
-def test_indice_caduco(cliente, tmp_path):
-    (tmp_path / "bases_demo.pdf").write_bytes(b"cambio")
+def test_indice_caduco(cliente, carpeta):
+    (carpeta / "bases_demo.pdf").write_bytes(b"cambio")
     assert cliente.post("/consultas", json={"pregunta":"folio"}).status_code == 503
 
 

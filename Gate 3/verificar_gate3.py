@@ -56,7 +56,7 @@ def leer_cifras(salida, codigo, es_pytest=False):
     if es_pytest:
         cumplidas, total = cifras_de_pytest(salida)
         if total:
-            return cumplidas, total
+            return cumplidas, total + int(codigo != 0 and cumplidas == total)
     vistas = CUMPLIDAS.findall(salida)
     if vistas:
         cumplidas, total = map(int, vistas[-1])
