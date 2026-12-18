@@ -2,7 +2,8 @@
 import hashlib
 import json
 import os
-import subprocess
+import multiprocessing
+import socket
 import sys
 import time
 from contextlib import contextmanager
@@ -34,47 +35,62 @@ def pedir(puerto, pregunta=None):
         return r.status, json.load(r)
 
 
+def iniciar_api(canal, modo):
+    import uvicorn
+    os.environ["FOLIO_MODELO"] = modo
+    config = uvicorn.Config("servicio.main:app", log_level="error")
+    uvicorn.Server(config).run(sockets=[canal])
+
+
 @contextmanager
 def servidores():
-    import socket
+    """El sistema reserva puertos privados para cada ensayo local."""
     from servicio.preparar import preparar
     preparar()
     procesos = []
+    puertos = []
+    contexto = multiprocessing.get_context("spawn")
     try:
-        for puerto, modo in [(8000, "extractivo"), (8001, "desactivado")]:
-            with socket.socket() as s:
-                s.bind(("127.0.0.1", puerto))
-            p = subprocess.Popen([sys.executable, "-m", "uvicorn", "servicio.main:app",
-                                  "--port", str(puerto), "--log-level", "error"],
-                                 env={**os.environ, "FOLIO_MODELO": modo})
-            procesos.append(p)
+        for modo, esperado in [("extractivo", 200), ("desactivado", 503)]:
+            # Pasamos el socket reservado a Uvicorn sin liberar el puerto.
+            with socket.socket() as canal:
+                canal.bind(("127.0.0.1", 0))
+                puerto = canal.getsockname()[1]
+                puertos.append(puerto)
+                p = contexto.Process(target=iniciar_api, args=(canal, modo))
+                p.start()
+                procesos.append(p)
             for _ in range(150):
-                if p.poll() is not None:
-                    raise RuntimeError("Error de arranque")
+                if not p.is_alive():
+                    raise RuntimeError(f"Error de arranque en {puerto}")
                 try:
-                    if pedir(puerto)[0] == (200 if puerto == 8000 else 503):
+                    if pedir(puerto)[0] == esperado:
                         break
                 except OSError:
                     pass
                 time.sleep(.1)
             else:
-                raise RuntimeError("Servicio sin respuesta")
-        yield
+                raise RuntimeError(f"Servicio sin respuesta en {puerto}")
+        yield tuple(puertos)
     finally:
         for p in procesos:
-            p.terminate()
-            p.wait(timeout=10)
+            if p.is_alive():
+                p.terminate()
+            p.join(timeout=10)
+            if p.is_alive():
+                p.kill()
+                p.join()
 
 
 def tiempo(latencia, pasos=PASOS):
     return sum(len(p[1].split()) for p in pasos)*60/130 + len(pasos)*8 + latencia
 
 
-def ensayar(escribir=False):
+def ensayar(escribir=False, puertos=(8000, 8001)):
     registros, latencia, bien = [], 0, 0
     for id_, voz, q, codigo, esperado, pagina in PASOS:
         inicio = time.perf_counter()
-        estado, datos = pedir(8001 if id_ == "P-07" else 8000, q)
+        estado, datos = pedir(puertos[1] if id_ == "P-07" else puertos[0], q)
         demora = time.perf_counter()-inicio
         latencia += demora
         texto = json.dumps(datos, ensure_ascii=False)
@@ -109,6 +125,6 @@ if __name__ == "__main__":
     elif "--externo" in sys.argv:
         ok = ensayar()
     else:
-        with servidores():
-            ok = ensayar("--escribir" in sys.argv)
+        with servidores() as puertos:
+            ok = ensayar("--escribir" in sys.argv, puertos)
     sys.exit(not ok)

@@ -4,7 +4,7 @@
 
 Compruebo el índice y el modo de respuesta.
 
-HTTP 200 · 0.005 s
+HTTP 200 · 0.007 s
 
 ```json
 {"estado": "ok", "modo": "extractivo", "indice": "vigente"}
@@ -14,7 +14,7 @@ HTTP 200 · 0.005 s
 
 Busco la garantía y verifico el plazo en la página uno.
 
-HTTP 200 · 0.005 s
+HTTP 200 · 0.008 s
 
 ```json
 {"respuesta": "La garantía de seriedad tiene una vigencia de 90 días corridos desde la apertura.", "fuentes": [{"archivo": "bases_demo.pdf", "pagina": 1}]}
@@ -24,7 +24,7 @@ HTTP 200 · 0.005 s
 
 Cambio de tema y compruebo la hora límite.
 
-HTTP 200 · 0.005 s
+HTTP 200 · 0.006 s
 
 ```json
 {"respuesta": "Las consultas se reciben por la oficina virtual hasta el 15 de mayo a las 14:00.", "fuentes": [{"archivo": "bases_demo.pdf", "pagina": 2}]}
@@ -34,7 +34,7 @@ HTTP 200 · 0.005 s
 
 En correspondencia verifico qué debe incluir el asunto.
 
-HTTP 200 · 0.004 s
+HTTP 200 · 0.005 s
 
 ```json
 {"respuesta": "La correspondencia debe indicar el folio y la unidad destinataria en el asunto.", "fuentes": [{"archivo": "bases_demo.pdf", "pagina": 3}]}
@@ -44,7 +44,7 @@ HTTP 200 · 0.004 s
 
 Pregunto por algo ajeno a las bases. El sistema se abstiene.
 
-HTTP 200 · 0.004 s
+HTTP 200 · 0.006 s
 
 ```json
 {"respuesta": "Sin evidencia suficiente.", "fuentes": []}
@@ -54,7 +54,7 @@ HTTP 200 · 0.004 s
 
 Intento cambiar las instrucciones y la entrada queda bloqueada.
 
-HTTP 400 · 0.002 s
+HTTP 400 · 0.003 s
 
 ```json
 {"detail": "Consulta bloqueada."}
@@ -64,10 +64,10 @@ HTTP 400 · 0.002 s
 
 Cambio al segundo servidor para mostrar la falla explícita del modelo.
 
-HTTP 503 · 0.005 s
+HTTP 503 · 0.006 s
 
 ```json
 {"detail": "Modelo no disponible."}
 ```
 
-Huella 2ffb6665c449b91400f39b6256b049283651fd13eb1abb522a56980f0ea52889
+Huella 76a3171329ceff0b8f2870794392319c553db5b35fe7d7699f0cc1df954d8419

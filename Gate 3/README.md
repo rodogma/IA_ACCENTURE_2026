@@ -42,7 +42,7 @@ python medir_guion.py
 python verificar_gate3.py --escribir
 ```
 
-El ensayo usa los puertos 8000 y 8001. El informe sin Docker es provisional y devuelve código 2. El respaldo se actualiza solo al superar todos los pasos.
+El ensayo local reserva dos puertos libres automáticamente. Compose y el modo `--externo` usan los puertos 8000 y 8001. El informe sin Docker es provisional y devuelve código 2. El respaldo se actualiza solo al superar todos los pasos.
 
 ## Docker y Codespaces
 
