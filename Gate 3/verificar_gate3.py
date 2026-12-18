@@ -31,7 +31,7 @@ FUENTES.update({
 })
 
 LIMITES_DEL_INFORME = [
-    "Que la presentacion se haya construido: solo se mide el guion.",
+    "El desempeño de un modelo real. La prueba de Ollama usa un doble.",
     "Que el tiempo de la demo sea el de una persona real: es una "
     "estimacion con 130 palabras por minuto.",
     "Que los criterios no compensables sean los definitivos: son una "
@@ -183,6 +183,7 @@ def informe(modo, resultados, filas, puntaje, fallan, veredicto):
         f"Nota: {nota(puntaje):.1f} (escala 1 a 7; {UMBRAL} puntos "
         "dan 4.0)",
         f"Resultado: {veredicto[0]}", "",
+        "El puntaje incluye únicamente las fuentes ejecutadas. La transferencia humana y la defensa siguen sujetas a evaluación.", "",
         "## Criterios", "",
         "| ID | Criterio | Peso | Puntos | Evidencia |",
         "|----|----------|------|--------|-----------|",
@@ -199,6 +200,8 @@ def informe(modo, resultados, filas, puntaje, fallan, veredicto):
     ]
     for nc in NO_COMPENSABLES:
         sin_programa = "cumple" if nc["fuentes"] else "lo confirma el evaluador"
+        if set(nc["fuentes"]) - resultados.keys():
+            sin_programa = "pendiente de Docker"
         estado = rotos.get(nc["id"], sin_programa)
         lineas.append(f"| {nc['id']} | {nc['nombre']} | {estado} |")
     lineas += [
@@ -313,7 +316,8 @@ def main(argumentos):
             continue
         motivo = rotos.get(nc["id"])
         detalle = nc["nombre"] + (f" -> {motivo}" if motivo else "")
-        imprimir("FALLA" if motivo else "PASA ", nc["id"], detalle)
+        pendiente = bool(set(nc["fuentes"]) - resultados.keys())
+        imprimir("FALLA" if motivo else "OMITE" if pendiente else "PASA ", nc["id"], detalle)
     for id_, que in confirma_el_evaluador():
         imprimir("EVALUA", id_, "-> " + que)
     veredicto = decidir(puntaje, fallan, omitidas)
